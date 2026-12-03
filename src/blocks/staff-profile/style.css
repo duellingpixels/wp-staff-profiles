@@ -1,0 +1,513 @@
+/* ==========================================================================
+   WP Staff Profiles — Frontend Styles
+   ========================================================================== */
+
+.wsp-staff-card {
+	--wsp-primary: #00a6d6;
+	--wsp-primary-dark: #0093be;
+	--wsp-foreground: #050b1a;
+	--wsp-foreground-muted: #6b7280;
+	--wsp-border: #e5e7eb;
+	--wsp-surface: #ffffff;
+	--wsp-bg-light: #e9f7f9;
+	--wsp-radius-md: 1rem;
+	--wsp-radius-xl: 2rem;
+	--wsp-shadow-card: 0 4px 24px -4px rgb(0 0 0 / 0.08);
+	--wsp-photo-size: 180px;
+
+	background: var(--wsp-surface);
+	border: 1px solid var(--wsp-border);
+	border-radius: var(--wsp-radius-xl);
+	box-shadow: var(--wsp-shadow-card);
+	overflow: hidden;
+	max-width: 54.125rem;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.wsp-staff-card-inner {
+	padding: 2.5rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2rem;
+	align-items: flex-start;
+}
+
+/* Photo — fixed size, rounded square */
+.wsp-staff-photo {
+	flex-shrink: 0;
+	width: var(--wsp-photo-size);
+	height: var(--wsp-photo-size);
+	border-radius: var(--wsp-radius-md);
+	overflow: hidden;
+}
+
+.wsp-staff-img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Header — sits beside photo */
+.wsp-staff-header {
+	flex: 1;
+	min-width: 0;
+	margin-bottom: 0;
+}
+
+/* Content area — full width below photo + header row */
+.wsp-staff-content {
+	flex-basis: 100%;
+	min-width: 0;
+}
+
+.wsp-staff-name {
+	font-size: clamp(1.25rem, 2vw, 1.5rem);
+	font-weight: 600;
+	line-height: 1.25;
+	color: var(--wsp-foreground);
+	margin: 0 0 0.25rem;
+}
+
+.wsp-staff-position {
+	font-size: clamp(0.9375rem, 1.5vw, 1rem);
+	font-weight: 500;
+	color: var(--wsp-primary);
+	margin: 0 0 0.75rem;
+	line-height: 1.4;
+}
+
+/* Social links */
+.wsp-staff-social {
+	display: flex;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.wsp-social-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--wsp-bg-light);
+	color: var(--wsp-primary-dark);
+	transition: background 200ms ease, color 200ms ease;
+	text-decoration: none;
+}
+
+.wsp-social-link:hover,
+.wsp-social-link:focus {
+	background: var(--wsp-primary);
+	color: #fff;
+}
+
+.wsp-social-link svg {
+	display: block;
+}
+
+/* Bio */
+.wsp-staff-bio {
+	margin-bottom: 1.5rem;
+}
+
+.wsp-staff-bio p {
+	font-size: 0.9375rem;
+	line-height: 1.7;
+	color: var(--wsp-foreground-muted);
+	margin: 0 0 0.75rem;
+}
+
+.wsp-staff-bio p:last-child {
+	margin-bottom: 0;
+}
+
+/* Section titles (Skills / Experience) */
+.wsp-staff-section-title {
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--wsp-foreground);
+	margin: 0 0 0.75rem;
+	padding-bottom: 0.5rem;
+	border-bottom: 2px solid var(--wsp-primary);
+	display: inline-block;
+}
+
+/* Skills & Experience lists */
+.wsp-staff-skills,
+.wsp-staff-experience {
+	margin-bottom: 1.5rem;
+}
+
+.wsp-staff-skills:last-child,
+.wsp-staff-experience:last-child {
+	margin-bottom: 0;
+}
+
+.wsp-staff-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.wsp-staff-skills .wsp-staff-list li {
+	background: var(--wsp-bg-light);
+	color: var(--wsp-primary-dark);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	padding: 0.375rem 0.875rem;
+	border-radius: 9999px;
+	line-height: 1.4;
+}
+
+.wsp-staff-experience .wsp-staff-list {
+	flex-direction: column;
+	gap: 0.625rem;
+}
+
+.wsp-staff-experience .wsp-staff-list li {
+	font-size: 0.9375rem;
+	line-height: 1.6;
+	color: var(--wsp-foreground-muted);
+	padding-left: 1.25rem;
+	position: relative;
+}
+
+.wsp-staff-experience .wsp-staff-list li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0.5em;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--wsp-primary);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (min-width: 768px) {
+	.wsp-staff-card {
+		--wsp-photo-size: 200px;
+	}
+}
+
+@media (min-width: 1024px) {
+	.wsp-staff-card {
+		--wsp-photo-size: 220px;
+	}
+
+	.wsp-staff-card-inner {
+		padding: 2.5rem 3rem;
+	}
+}
+
+/* Mobile: stack everything vertically */
+@media (max-width: 767px) {
+	.wsp-staff-card {
+		--wsp-photo-size: 140px;
+		border-radius: 1.5rem;
+	}
+
+	.wsp-staff-card-inner {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		padding: 2rem 1.5rem;
+		gap: 1.25rem;
+	}
+
+	.wsp-staff-header {
+		flex: none;
+		width: 100%;
+	}
+
+	.wsp-staff-photo {
+		border-radius: 50%;
+	}
+
+	.wsp-staff-social {
+		justify-content: center;
+	}
+
+	.wsp-staff-name {
+		font-size: 1.25rem;
+	}
+
+	.wsp-staff-skills .wsp-staff-list {
+		justify-content: center;
+	}
+
+	.wsp-staff-experience .wsp-staff-list li {
+		text-align: left;
+	}
+}
+
+/* ==========================================================================
+   Layout Variants
+   ========================================================================== */
+
+/* --- A: Horizontal (default) — photo left, header right, content full-width below --- */
+
+/* --- B: Stacked Centered --- */
+.wsp-layout-stacked .wsp-staff-card-inner {
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.wsp-layout-stacked .wsp-staff-header {
+	flex: none;
+	width: 100%;
+}
+
+.wsp-layout-stacked .wsp-staff-photo {
+	border-radius: 50%;
+}
+
+.wsp-layout-stacked .wsp-staff-social {
+	justify-content: center;
+}
+
+.wsp-layout-stacked .wsp-staff-skills .wsp-staff-list {
+	justify-content: center;
+}
+
+/* --- C: Banner / Cover --- */
+.wsp-layout-banner {
+	overflow: hidden;
+}
+
+.wsp-layout-banner .wsp-staff-banner {
+	height: 80px;
+	background: linear-gradient(135deg, var(--wsp-primary) 0%, var(--wsp-primary-dark) 100%);
+}
+
+.wsp-layout-banner .wsp-staff-card-inner {
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.wsp-layout-banner .wsp-staff-header {
+	flex: none;
+	width: 100%;
+}
+
+.wsp-layout-banner .wsp-staff-photo {
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+	margin-top: -50px;
+	border: 4px solid var(--wsp-surface);
+	box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+}
+
+/* --- D: Compact Sidebar --- */
+.wsp-layout-compact-sidebar .wsp-staff-card-inner {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	grid-template-rows: auto auto;
+	gap: 0;
+}
+
+.wsp-layout-compact-sidebar .wsp-staff-photo {
+	grid-column: 1;
+	grid-row: 1;
+	width: 80px;
+	height: 80px;
+	border-radius: 50%;
+	justify-self: center;
+	align-self: center;
+	margin-bottom: 0.75rem;
+}
+
+.wsp-layout-compact-sidebar .wsp-staff-header {
+	grid-column: 1;
+	grid-row: 2;
+	padding-right: 1.5rem;
+	border-right: 2px solid var(--wsp-border);
+	margin-right: 1.5rem;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.wsp-layout-compact-sidebar .wsp-staff-content {
+	grid-column: 2;
+	grid-row: 1 / -1;
+	align-self: center;
+}
+
+/* --- E: Minimal / Name Card --- */
+.wsp-layout-minimal {
+	max-width: 36rem;
+	border-radius: var(--wsp-radius-lg, 1rem);
+}
+
+.wsp-layout-minimal .wsp-staff-card-inner {
+	flex-wrap: nowrap;
+	align-items: center;
+	padding: 1.25rem 1.5rem;
+	gap: 1rem;
+}
+
+.wsp-layout-minimal .wsp-staff-photo {
+	--wsp-photo-size: 52px;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+}
+
+.wsp-layout-minimal .wsp-staff-header {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	grid-template-rows: auto auto;
+	align-items: center;
+	gap: 0 1rem;
+}
+
+.wsp-layout-minimal .wsp-staff-name {
+	grid-column: 1;
+	grid-row: 1;
+	font-size: 1rem;
+}
+
+.wsp-layout-minimal .wsp-staff-position {
+	grid-column: 1;
+	grid-row: 2;
+	font-size: 0.875rem;
+	margin-bottom: 0;
+}
+
+.wsp-layout-minimal .wsp-staff-social {
+	grid-column: 2;
+	grid-row: 1 / -1;
+}
+
+.wsp-layout-minimal .wsp-staff-content {
+	display: none;
+}
+
+/* --- F: Compact Row + Bio --- */
+/* Inherits horizontal base: photo top-left, header top-right, content full-width below.
+   Adds a divider above content and hides skills/experience. */
+
+.wsp-layout-compact-bio .wsp-staff-content {
+	border-top: 1px solid var(--wsp-border);
+	padding-top: 1rem;
+}
+
+.wsp-layout-compact-bio .wsp-staff-skills,
+.wsp-layout-compact-bio .wsp-staff-experience {
+	display: none;
+}
+
+/* ==========================================================================
+   Layout Variants — Responsive
+   ========================================================================== */
+
+@media (max-width: 767px) {
+	/* Banner: smaller banner on mobile */
+	.wsp-layout-banner .wsp-staff-banner {
+		height: 60px;
+	}
+
+	.wsp-layout-banner .wsp-staff-photo {
+		width: 80px;
+		height: 80px;
+		margin-top: -40px;
+	}
+
+	/* Compact Sidebar: collapse to single column on mobile */
+	.wsp-layout-compact-sidebar .wsp-staff-card-inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+
+	.wsp-layout-compact-sidebar .wsp-staff-header {
+		border-right: none;
+		padding-right: 0;
+		margin-right: 0;
+		padding-bottom: 1rem;
+		border-bottom: 2px solid var(--wsp-border);
+	}
+}
+
+/* ==========================================================================
+   Fade-in animation
+   ========================================================================== */
+
+.wsp-fade-in {
+	opacity: 0;
+	transform: translateY(20px);
+	transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.wsp-fade-in.wsp-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wsp-fade-in {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
+
+/* ==========================================================================
+   Dark mode — inherits from theme toggle (.dark / .is-dark-theme on <html>)
+   ========================================================================== */
+
+.dark .wsp-staff-card,
+.is-dark-theme .wsp-staff-card {
+	--wsp-foreground: #f9fafb;
+	--wsp-foreground-muted: #9ca3af;
+	--wsp-border: #334155;
+	--wsp-surface: #0f172a;
+	--wsp-bg-light: rgba(0, 166, 214, 0.15);
+	--wsp-shadow-card: 0 4px 24px -4px rgb(0 0 0 / 0.3);
+}
+
+.dark .wsp-layout-compact-sidebar .wsp-staff-header,
+.is-dark-theme .wsp-layout-compact-sidebar .wsp-staff-header {
+	border-color: #334155;
+}
+
+.dark .wsp-layout-compact-bio .wsp-staff-content,
+.is-dark-theme .wsp-layout-compact-bio .wsp-staff-content {
+	border-color: #334155;
+}
+
+/* Fallback for sites without a theme toggle — follow system preference */
+@media (prefers-color-scheme: dark) {
+	:root:not(.is-light-theme):not(.dark):not(.is-dark-theme) .wsp-staff-card {
+		--wsp-foreground: #f9fafb;
+		--wsp-foreground-muted: #9ca3af;
+		--wsp-border: #334155;
+		--wsp-surface: #0f172a;
+		--wsp-bg-light: rgba(0, 166, 214, 0.15);
+		--wsp-shadow-card: 0 4px 24px -4px rgb(0 0 0 / 0.3);
+	}
+
+	:root:not(.is-light-theme):not(.dark):not(.is-dark-theme) .wsp-layout-compact-sidebar .wsp-staff-header {
+		border-color: #334155;
+	}
+
+	:root:not(.is-light-theme):not(.dark):not(.is-dark-theme) .wsp-layout-compact-bio .wsp-staff-content {
+		border-color: #334155;
+	}
+}

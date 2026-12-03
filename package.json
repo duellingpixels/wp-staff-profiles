@@ -1,0 +1,49 @@
+{
+	"name": "wp-staff-profiles",
+	"version": "1.3.3",
+	"description": "Gutenberg blocks for displaying staff profile cards and team galleries with photo, position, bio, skills, experience, and social links.",
+	"main": "index.js",
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"format": "wp-scripts format",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"plugin-zip": "wp-scripts plugin-zip"
+	},
+	"keywords": [
+		"wordpress",
+		"plugin",
+		"gutenberg",
+		"blocks",
+		"staff-profiles",
+		"team"
+	],
+	"author": "Duelling Pixels (https://duellingpixels.com)",
+	"license": "GPL-2.0-or-later",
+	"devDependencies": {
+		"@wordpress/scripts": "^19.2.4"
+	},
+	"dependencies": {
+		"@wordpress/block-editor": "^12.0.0",
+		"@wordpress/blocks": "^12.0.0",
+		"@wordpress/components": "^25.0.0",
+		"@wordpress/compose": "^6.0.0",
+		"@wordpress/data": "^9.0.0",
+		"@wordpress/element": "^5.0.0",
+		"@wordpress/i18n": "^4.0.0",
+		"@wordpress/icons": "^9.0.0"
+	},
+	"engines": {
+		"node": ">=14",
+		"npm": ">=6"
+	},
+	"browserslist": [
+		"extends @wordpress/browserslist-config"
+	],
+	"wpScripts": {
+		"entry": {
+			"staff-profile": "src/blocks/staff-profile/index.js"
+		}
+	}
+}

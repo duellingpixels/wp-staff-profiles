@@ -1,0 +1,67 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wp-staff-profiles/staff-gallery",
+	"version": "1.3.3",
+	"title": "Staff Gallery",
+	"category": "common",
+	"icon": "groups",
+	"description": "Display a grid gallery of staff profile cards.",
+	"keywords": [ "staff", "gallery", "team", "grid", "profiles" ],
+	"supports": {
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"attributes": {
+		"userIds": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "number"
+			}
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"showBio": {
+			"type": "boolean",
+			"default": false
+		},
+		"showSkills": {
+			"type": "boolean",
+			"default": false
+		},
+		"showExperience": {
+			"type": "boolean",
+			"default": false
+		},
+		"showSocial": {
+			"type": "boolean",
+			"default": true
+		},
+		"enableSchema": {
+			"type": "boolean",
+			"default": true
+		},
+		"companyName": {
+			"type": "string",
+			"default": ""
+		},
+		"sectionHeading": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"editorScript": "file:../../../build/staff-gallery.js",
+	"viewScript": "file:../../../assets/js/fade-in.js",
+	"editorStyle": "file:./editor.css",
+	"style": "file:../../../build/style-staff-gallery.css"
+}

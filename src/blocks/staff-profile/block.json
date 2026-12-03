@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wp-staff-profiles/staff-profile",
+	"version": "1.3.3",
+	"title": "Staff Profile",
+	"category": "common",
+	"icon": "id-alt",
+	"description": "Display a staff profile card pulled from WordPress user profiles.",
+	"keywords": [ "staff", "profile", "team", "member", "employee", "card" ],
+	"supports": {
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"attributes": {
+		"userId": {
+			"type": "number",
+			"default": 0
+		},
+		"layout": {
+			"type": "string",
+			"default": "horizontal",
+			"enum": ["horizontal", "stacked", "banner", "compact-sidebar", "minimal", "compact-bio"]
+		},
+		"showBio": {
+			"type": "boolean",
+			"default": true
+		},
+		"showSkills": {
+			"type": "boolean",
+			"default": true
+		},
+		"showExperience": {
+			"type": "boolean",
+			"default": true
+		},
+		"showSocial": {
+			"type": "boolean",
+			"default": true
+		},
+		"enableSchema": {
+			"type": "boolean",
+			"default": true
+		},
+		"companyName": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"editorScript": "file:../../../build/staff-profile.js",
+	"viewScript": "file:../../../assets/js/fade-in.js",
+	"editorStyle": "file:./editor.css",
+	"style": "file:../../../build/style-staff-profile.css"
+}
